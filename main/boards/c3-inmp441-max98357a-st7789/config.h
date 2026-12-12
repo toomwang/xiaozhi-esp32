@@ -8,10 +8,11 @@
 // Flash pins 12-17 and strapping 2/8 avoided. USB-JTAG 18/19 unused.
 
 // Duplex mode: mic and speaker share BCLK/WS, needs equal sample rates.
-// 48kHz so PCM5102 DAC gets BCK=48k*32=1.536MHz (>1MHz) to lock its PLL.
-// Firmware resamples mic 48k -> 16k internally for WakeNet/VAD (no wake impact).
-#define AUDIO_INPUT_SAMPLE_RATE  48000
-#define AUDIO_OUTPUT_SAMPLE_RATE 48000
+// 16kHz keeps dual I2S resamplers off: on C3 (145KB SRAM) 48kHz needs both
+// 48k->16k (mic) and 16k->48k (Opus/TTS) resamplers, leaving <5KB free
+// and causing reboots. Wake word stays zh-CN nihaoxiaozhi via build workflow.
+#define AUDIO_INPUT_SAMPLE_RATE  16000
+#define AUDIO_OUTPUT_SAMPLE_RATE 16000
 
 // Duplex I2S pins (shared clock)
 #define AUDIO_I2S_GPIO_BCLK GPIO_NUM_4
