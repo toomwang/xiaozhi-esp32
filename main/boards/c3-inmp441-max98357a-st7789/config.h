@@ -24,11 +24,13 @@
 #define VOLUME_DOWN_BUTTON_GPIO GPIO_NUM_NC
 
 // ST7789 SPI display.
-// CS tied low, RST and BLK tied to 3.3V -> set to NC in firmware.
+// CS now software-controlled via GPIO0 (was NC/hardware-tied-low).
+//   This fixes black-screen when CS was left floating.
+// RST and BLK stay tied to 3.3V (NC in firmware) - always on.
 #define DISPLAY_MOSI_PIN      GPIO_NUM_7
 #define DISPLAY_CLK_PIN       GPIO_NUM_6
 #define DISPLAY_DC_PIN        GPIO_NUM_10
-#define DISPLAY_CS_PIN        GPIO_NUM_NC
+#define DISPLAY_CS_PIN        GPIO_NUM_0
 #define DISPLAY_RST_PIN       GPIO_NUM_NC
 #define DISPLAY_BACKLIGHT_PIN GPIO_NUM_NC
 
