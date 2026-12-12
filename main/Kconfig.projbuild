@@ -472,6 +472,9 @@ choice BOARD_TYPE
     config BOARD_TYPE_SURFER_C3_1_14TFT
         bool "Surfer C3 1.14-inch TFT"
         depends on IDF_TARGET_ESP32C3
+    config BOARD_TYPE_C3_INMP441_MAX98357A_ST7789
+        bool "ESP32-C3 INMP441+MAX98357A+ST7789 (custom)"
+        depends on IDF_TARGET_ESP32C3
     config BOARD_TYPE_TAIJI_PI_S3
         bool "Taiji Pi ESP32-S3 (太极小派)"
         depends on IDF_TARGET_ESP32S3
